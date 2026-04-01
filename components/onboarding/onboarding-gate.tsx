@@ -1,8 +1,13 @@
-import OnboardingForm from '@/components/onboarding/onboarding-form'
+import type { ReactNode } from 'react'
 import { requireOnboardingUser } from '@/lib/auth/guard'
 
-export default async function OnboardingGate() {
-  await requireOnboardingUser()
+interface OnboardingGateProps {
+  children: ReactNode
+}
 
-  return <OnboardingForm />
+export default async function OnboardingGate({
+  children,
+}: OnboardingGateProps) {
+  await requireOnboardingUser()
+  return <>{children}</>
 }
