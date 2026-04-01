@@ -1,9 +1,7 @@
-import OnboardingForm from '@/components/onboarding/onboarding-form'
-import { requireOnboardingUser } from '@/lib/auth/guard'
+import { Suspense } from 'react'
+import OnboardingGate from '@/components/onboarding/onboarding-gate'
 
-export default async function OnboardingPage() {
-  await requireOnboardingUser()
-
+export default function OnboardingPage() {
   return (
     <main className="min-h-screen bg-slate-50 px-4 py-8 md:px-6 md:py-10">
       <div className="mx-auto grid max-w-6xl gap-6 lg:grid-cols-[0.9fr_1.1fr]">
@@ -51,7 +49,15 @@ export default async function OnboardingPage() {
             </p>
           </div>
 
-          <OnboardingForm />
+          <Suspense
+            fallback={
+              <div className="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-8 text-center text-sm text-slate-500">
+                온보딩 정보를 불러오는 중...
+              </div>
+            }
+          >
+            <OnboardingGate />
+          </Suspense>
         </section>
       </div>
     </main>
